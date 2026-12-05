@@ -35,7 +35,8 @@ public class App {
   @Bean
   SecurityFilterChain security(HttpSecurity h) throws Exception {
     return h.authorizeHttpRequests(
-            a -> a.requestMatchers("/api/csrf", "/error").permitAll().anyRequest().authenticated())
+            a -> a.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/register").permitAll()
+                .requestMatchers("/api/csrf", "/error").permitAll().anyRequest().authenticated())
         .exceptionHandling(e -> e.authenticationEntryPoint((q, r, x) -> r.setStatus(401)))
         .formLogin(
             f ->
@@ -73,7 +74,7 @@ class Accounts implements UserDetailsService, ApplicationRunner {
             .stream()
             .findFirst()
             .orElseThrow(() -> new UsernameNotFoundException("Учётная запись"));
-    return User.withUsername(login).password(staff.password).roles(staff.job).build();
+    return User.withUsername(staff.login).password(staff.password).roles(staff.job).build();
   }
 
   @Transactional

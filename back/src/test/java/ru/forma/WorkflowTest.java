@@ -63,6 +63,32 @@ class WorkflowTest {
   }
 
   @Test
+  void publicRegistrationIsCsrfProtectedAndCannotGrantPrivileges() throws Exception {
+    var data = json.writeValueAsBytes(Map.of("name", "Новый пользователь", "login", "test_new",
+        "password", "NewPassword2026!", "job", "ADMIN"));
+    http.perform(post("/api/register").contentType("application/json").content(data))
+        .andExpect(status().isForbidden());
+    http.perform(post("/api/register").with(csrf()).contentType("application/json").content(data))
+        .andExpect(status().isCreated()).andExpect(jsonPath("$.login").value("test_new"))
+        .andExpect(jsonPath("$.password").doesNotExist());
+    http.perform(post("/api/register").with(csrf()).contentType("application/json").content(data))
+        .andExpect(status().isConflict());
+    var login = http.perform(post("/api/login").with(csrf()).param("username", "test_new")
+        .param("password", "NewPassword2026!"))
+        .andExpect(status().isNoContent()).andReturn();
+    var session = (org.springframework.mock.web.MockHttpSession) login.getRequest().getSession(false);
+    http.perform(get("/api/home").session(session)).andExpect(status().isOk())
+        .andExpect(jsonPath("$.user.job").value("WORKER"))
+        .andExpect(jsonPath("$.projects").isEmpty()).andExpect(jsonPath("$.staff").isEmpty());
+    http.perform(post("/api/accounts").session(session).with(csrf()).contentType("application/json")
+        .content(json.writeValueAsBytes(Map.of("name","Test","login","bad_user","job","ADMIN","password","NewPassword2026!"))))
+        .andExpect(status().isForbidden());
+    http.perform(post("/api/register").with(csrf()).contentType("application/json")
+        .content(json.writeValueAsBytes(Map.of("name","Test","login","bad_pass","password","short"))))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
   void revisedDocumentCanBeAcceptedAndTaskClosed() throws Exception {
     var directory =
         json(http.perform(get("/api/home").with(user("manager"))).andReturn()).get("staff");

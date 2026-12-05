@@ -1,34 +1,38 @@
-Diplom_V2/
-  .env.example
-  .gitignore
-  FILES.txt
-  README.md
-  back/.dockerignore
-  back/Dockerfile
-  back/pom.xml
-  back/src/main/java/ru/forma/App.java
-  back/src/main/java/ru/forma/Demo.java
-  back/src/main/java/ru/forma/Issues.java
-  back/src/main/java/ru/forma/Model.java
-  back/src/main/java/ru/forma/Reports.java
-  back/src/main/java/ru/forma/Workspace.java
-  back/src/main/resources/application.properties
-  back/src/test/java/ru/forma/WorkflowTest.java
-  back/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker
-  compose.yaml
-  front/.dockerignore
-  front/Dockerfile
-  front/index.html
-  front/nginx.conf
-  front/package-lock.json
-  front/package.json
-  front/src/api.js
-  front/src/main.jsx
-  front/src/project.jsx
-  front/src/style.css
-  front/src/ui.jsx
-  front/vite.config.js
-  init-env.sh
-  postman_collection.json
-  readme_back.txt
-  readme_front.txt
+.env.example
+.gitignore
+LOCAL_SETUP.md
+README.md
+back/.dockerignore
+back/Dockerfile
+back/pom.xml
+back/src/main/java/ru/forma/App.java
+back/src/main/java/ru/forma/Demo.java
+back/src/main/java/ru/forma/Issues.java
+back/src/main/java/ru/forma/Model.java
+back/src/main/java/ru/forma/Registration.java
+back/src/main/java/ru/forma/Reports.java
+back/src/main/java/ru/forma/Workspace.java
+back/src/main/resources/application.properties
+back/src/test/java/ru/forma/WorkflowTest.java
+back/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker
+compose.yaml
+deploy.sh
+front/.dockerignore
+front/Dockerfile
+front/index.html
+front/nginx.conf
+front/package-lock.json
+front/package.json
+front/src/api.js
+front/src/main.jsx
+front/src/project.jsx
+front/src/public.jsx
+front/src/style.css
+front/src/ui.jsx
+front/vite.config.js
+init-env.sh
+init-tls.sh
+postman_collection.json
+readme_back.txt
+readme_front.txt
+verify.sh

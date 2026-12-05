@@ -17,6 +17,7 @@ services:
     build: ./back
     environment:
       DB_URL: jdbc:mysql://db:3306/forma?allowPublicKeyRetrieval=true&sslMode=DISABLED
+      COOKIE_SECURE: "true"
       DEMO_DATA: ${DEMO_DATA:-true}
       DB_PASSWORD: ${DB_PASSWORD}
       INITIAL_PASSWORD: ${INITIAL_PASSWORD:?Set INITIAL_PASSWORD}
@@ -35,6 +36,9 @@ services:
     depends_on: [back]
     ports:
       - "127.0.0.1:8088:80"
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./tls/server:/etc/nginx/tls:ro
 volumes:
   database:
   documents:

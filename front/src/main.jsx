@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { api } from "./api";
 import { date, roles, options, Fields, Modal, Empty } from "./ui";
 import { ProjectView } from "./project";
+import { PublicSite } from "./public";
 import "./style.css";
 
 function Brand() {
@@ -99,27 +100,12 @@ function App() {
   }
   if (home === undefined) return <main>Загрузка…</main>;
   if (home === null)
-    return (
-      <div className="login">
-        <div className="loginCard">
-          <Brand />
-          <h1>Вход в бюро</h1>
-          <Fields
-            button="Войти"
-            fields={[
-              ["username", "Логин"],
-              ["password", "Пароль", "password"],
-            ]}
-            onSave={async (v) => {
-              await api("/login", "POST", new URLSearchParams(v));
-              await load();
-              fail("");
-            }}
-          />
-          {error && <p role="alert">{error}</p>}
-        </div>
-      </div>
-    );
+    return <PublicSite error={error} onLogin={async (v) => {
+      await api("/login", "POST", new URLSearchParams(v));
+      window.history.replaceState(null, "", window.location.pathname);
+      await load();
+      fail("");
+    }} />;
   const { user, projects, notices } = home,
     unread = notices.filter((n) => !n.seen).length;
   return (
@@ -152,6 +138,7 @@ function App() {
               try {
                 await api("/logout", "POST");
                 go("Проекты");
+                window.history.replaceState(null, "", window.location.pathname);
                 setHome(null);
               } catch (e) {
                 fail(e.message);
