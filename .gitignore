@@ -1,0 +1,7 @@
+.env
+.idea/
+*.iml
+target/
+node_modules/
+dist/
+storage/

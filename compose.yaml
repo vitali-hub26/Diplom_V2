@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: forma
+      MYSQL_USER: forma
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -uforma forma -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  back:
+    build: ./back
+    environment:
+      DB_URL: jdbc:mysql://db:3306/forma?allowPublicKeyRetrieval=true&sslMode=DISABLED
+      DEMO_DATA: ${DEMO_DATA:-true}
+      DB_PASSWORD: ${DB_PASSWORD}
+      INITIAL_PASSWORD: ${INITIAL_PASSWORD:?Set INITIAL_PASSWORD}
+      BOOTSTRAP_GIP: ${BOOTSTRAP_GIP:?Set BOOTSTRAP_GIP}
+      BOOTSTRAP_ENGINEER: ${BOOTSTRAP_ENGINEER:?Set BOOTSTRAP_ENGINEER}
+      BOOTSTRAP_ESTIMATOR: ${BOOTSTRAP_ESTIMATOR:?Set BOOTSTRAP_ESTIMATOR}
+      BOOTSTRAP_DIRECTOR: ${BOOTSTRAP_DIRECTOR:?Set BOOTSTRAP_DIRECTOR}
+      BOOTSTRAP_ADMIN: ${BOOTSTRAP_ADMIN:?Set BOOTSTRAP_ADMIN}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - documents:/app/storage
+  front:
+    build: ./front
+    depends_on: [back]
+    ports:
+      - "127.0.0.1:8088:80"
+volumes:
+  database:
+  documents:
